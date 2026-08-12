@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PageMetrics</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <img src="icons/icon48.png" alt="PageMetrics" class="logo">
+        <h1>PageMetrics</h1>
+      </div>
+      <div class="header-actions">
+        <button id="btn-refresh" class="icon-btn" title="Re-analyze">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.65 2.35A7.96 7.96 0 008 0C3.58 0 .01 3.58.01 8S3.58 16 8 16c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 018 14 6 6 0 012 8a6 6 0 016-6c1.66 0 3.14.69 4.22 1.78L9 7h7V0l-2.35 2.35z" fill="currentColor"/></svg>
+        </button>
+        <button id="btn-export" class="icon-btn" title="Export report">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M14 10v4H2v-4H0v4c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-4h-2zM7 8.59L4.41 6 3 7.41l5 5 5-5L11.59 6 9 8.59V0H7v8.59z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Score Banner -->
+    <div class="score-banner" id="score-banner">
+      <div class="score-ring" id="score-ring">
+        <svg viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="54" />
+          <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="54" />
+        </svg>
+        <span class="score-value" id="score-value">—</span>
+      </div>
+      <div class="score-info">
+        <div class="score-label" id="score-label">Analyzing…</div>
+        <div class="score-url" id="score-url"></div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" id="loading-state">
+      <div class="spinner"></div>
+      <p>Scanning page…</p>
+    </div>
+
+    <!-- Error State -->
+    <div class="error-state hidden" id="error-state">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="#ef4444" stroke-width="3" fill="none"/><path d="M24 14v12M24 30v4" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/></svg>
+      <p id="error-message">Unable to analyze this page.</p>
+    </div>
+
+    <!-- Results -->
+    <div class="results hidden" id="results">
+      <!-- Navigation Tabs -->
+      <nav class="tabs">
+        <button class="tab active" data-section="overview">Overview</button>
+        <button class="tab" data-section="headings">Headings</button>
+        <button class="tab" data-section="links">Links</button>
+        <button class="tab" data-section="images">Images</button>
+        <button class="tab" data-section="meta">Meta</button>
+        <button class="tab" data-section="tech">Tech</button>
+      </nav>
+
+      <!-- Overview Section -->
+      <section class="section" id="section-overview">
+        <div class="stat-grid" id="stat-grid"></div>
+        <div class="issues-panel" id="issues-panel">
+          <h3>Issues & Recommendations</h3>
+          <ul id="issues-list"></ul>
+        </div>
+      </section>
+
+      <!-- Headings Section -->
+      <section class="section hidden" id="section-headings">
+        <div class="heading-summary" id="heading-summary"></div>
+        <div class="heading-tree" id="heading-tree"></div>
+      </section>
+
+      <!-- Links Section -->
+      <section class="section hidden" id="section-links">
+        <div class="link-summary" id="link-summary"></div>
+        <div class="link-list" id="link-list"></div>
+      </section>
+
+      <!-- Images Section -->
+      <section class="section hidden" id="section-images">
+        <div class="image-summary" id="image-summary"></div>
+        <div class="image-grid" id="image-grid"></div>
+      </section>
+
+      <!-- Meta Section -->
+      <section class="section hidden" id="section-meta">
+        <div class="meta-cards" id="meta-cards"></div>
+      </section>
+
+      <!-- Tech Section -->
+      <section class="section hidden" id="section-tech">
+        <div class="tech-list" id="tech-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
